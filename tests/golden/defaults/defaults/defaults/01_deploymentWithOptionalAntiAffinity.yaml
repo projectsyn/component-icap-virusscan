@@ -34,7 +34,7 @@ spec:
               weight: 50
       containers:
         - env: []
-          image: ghcr.io/vshn/clamav:20261123_075016
+          image: ghcr.io/vshn/clamav:20261130_075345
           livenessProbe:
             failureThreshold: 3
             periodSeconds: 5

@@ -48,7 +48,7 @@ data:
               port: 1344
             timeoutSeconds: 5
         container_clamav:
-          image: "ghcr.io/vshn/clamav:20261123_075016"
+          image: "ghcr.io/vshn/clamav:20261130_075345"
           livenessProbe:
             failureThreshold: 3
             periodSeconds: 5
@@ -196,7 +196,7 @@ data:
       clamav:
         registry: "ghcr.io"
         repository: "vshn/clamav"
-        tag: "20261123_075016"
+        tag: "20261130_075345"
       nginx:
         registry: "ghcr.io"
         repository: "nginx/nginx-unprivileged"
