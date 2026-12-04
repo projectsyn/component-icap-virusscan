@@ -3,6 +3,7 @@
 import argparse
 import asyncio
 import aiohttp
+import mimetypes
 import time
 import sys
 import os
@@ -38,9 +39,10 @@ class TestSummary:
 
 
 class StressTestRunner:
-    def __init__(self, test_url: str, concurrency: int):
+    def __init__(self, test_url: str, concurrency: int, multipart: bool = False):
         self.test_url = test_url
         self.concurrency = concurrency
+        self.multipart = multipart
         self.results: List[RequestResult] = []
         self.lock = asyncio.Lock()
 
@@ -54,9 +56,24 @@ class StressTestRunner:
             if file_path and os.path.exists(file_path):
                 with open(file_path, 'rb') as f:
                     data = f.read()
-                async with session.post(self.test_url, data=data) as response:
-                    status = response.status
-                    await response.read()
+                if self.multipart:
+                    # Send the file as multipart/form-data
+                    form = aiohttp.FormData()
+                    form.add_field(
+                       'file',
+                       data,
+                       filename=os.path.basename(file_path),
+                       content_type=mimetypes.guess_type(file_path)[0]
+                       or 'application/octet-stream',
+                    )
+                    async with session.post(self.test_url, data=form) as response:
+                       status = response.status
+                       await response.read()
+                else:
+                    # Send the file as the raw request body
+                    async with session.post(self.test_url, data=data) as response:
+                        status = response.status
+                        await response.read()
             else:
                 async with session.get(self.test_url) as response:
                     status = response.status
@@ -240,6 +257,11 @@ def main():
     parser.add_argument('--file', '-f',
                         default=None,
                         help='File to upload with each request')
+    parser.add_argument('--multipart', '-m',
+                        action='store_true',
+                        default=False,
+                        help='Send the file as multipart/form-data instead of a raw '
+                             'request body. When set, only multipart requests are run.')
 
     args = parser.parse_args()
 
@@ -249,9 +271,10 @@ def main():
     print(f"  Requests:    {args.requests}")
     if args.file:
         print(f"  File:        {args.file}")
+        print(f"  Upload mode: {'multipart/form-data' if args.multipart else 'raw body'}")
     print()
 
-    runner = StressTestRunner(args.url, args.concurrency)
+    runner = StressTestRunner(args.url, args.concurrency, multipart=args.multipart)
 
     start_time = time.time()
     asyncio.run(runner.run_requests(args.requests, args.file))
