@@ -40,7 +40,7 @@ spec:
         - env:
             - name: TEST
               value: 'true'
-          image: ghcr.io/vshn/clamav:20261130_075345
+          image: ghcr.io/vshn/clamav:20261214_231050
           livenessProbe:
             failureThreshold: 3
             periodSeconds: 5
