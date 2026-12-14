@@ -26,7 +26,7 @@ parameters:
         registry: ghcr.io
         repository: vshn/clamav
         # renovate: datasource=docker depName=ghcr.io/vshn/clamav
-        tag: "20261130_075345"
+        tag: "20261214_231050"
       squid:
         registry: ghcr.io
         repository: bacluc/squid
