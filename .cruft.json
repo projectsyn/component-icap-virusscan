@@ -1,6 +1,6 @@
 {
   "template": "https://github.com/projectsyn/commodore-component-template.git",
-  "commit": "7e46facc758385bc32eeecab92b4639c66fd4e4f",
+  "commit": "0467318f7556e7003d16ce74a483f3a0be108f81",
   "checkout": "main",
   "context": {
     "cookiecutter": {
@@ -25,7 +25,7 @@
       "github_name": "component-icap-virusscan",
       "github_url": "https://github.com/projectsyn/component-icap-virusscan",
       "_template": "https://github.com/projectsyn/commodore-component-template.git",
-      "_commit": "7e46facc758385bc32eeecab92b4639c66fd4e4f"
+      "_commit": "0467318f7556e7003d16ce74a483f3a0be108f81"
     }
   },
   "directory": null
